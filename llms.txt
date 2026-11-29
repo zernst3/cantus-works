@@ -7,7 +7,7 @@ Cantus Works is a one-person practice run by Zachary Ernst in New York. It offer
 Deepest today on Next.js and Supabase. Rules also cover Firebase (including Flutter apps), Python, C#, Go, Java, Ruby and Rust.
 
 Services:
-- Codebase Inspection: from $3,000, priced by the size of the codebase. Hand-written code, tests, config, templates, styles and docs are read and counted; generated files, lockfiles and vendored libraries are not read or counted, though lockfiles are still checked for known vulnerable packages, and anything agreed to be left out stays out of the inspection entirely. One to two weeks for most codebases, with a walkthrough call.
+- Codebase Inspection: from $3,000, priced by the size of the codebase. Hand-written code, tests, config, templates, styles and docs are read and counted; generated files, lockfiles and vendored libraries are not read or counted, but they are still searched for leaked secrets and lockfiles are checked for known vulnerable packages. Anything agreed to be left out stays out of the inspection entirely. One to two weeks for most codebases, with a walkthrough call.
 - Remediation: $150 an hour with a ten-hour minimum; problems fixed in priority order as pull requests the client approves. Fixed-price packages for pre-seed teams, from $1,500. Optional: the report is complete on its own.
 - Ongoing Governance: from $3,000 a month, three months then month to month, after an inspection. A monthly re-inspection of new and changed code, a monthly call and at least 6 hours a month for design reviews, questions and the client's next hire.
 
