@@ -1,6 +1,6 @@
 # Cantus Works
 
-> Code inspections for startups: every source file read against written rules, reviewed and signed by one engineer.
+> Code inspections for startups: every source file read against written rules, with every call that matters researched and decided by the engineer who signs the report.
 
 Cantus Works is a one-person practice run by Zachary Ernst in New York. It offers security review and technical due diligence in one signed report. Every source file is read against the security and architecture rules that apply to the stack, drawn from a library of over 400. Every problem is traced to where it applies, with the suggested fix. Zachary Ernst researches every critical problem and every call the engine isn't sure of, decides on what he finds and signs the report.
 
