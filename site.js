@@ -61,6 +61,22 @@
 
 })();
 
+/* Overlays open and close by URL hash (CSS :target). Swap the hash in place rather than adding a
+   history entry, so opening and closing an overlay never leaves steps behind for Back to replay. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var hash = a.getAttribute('href');
+    var target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+    var opensOverlay = target && target.classList.contains('ov');
+    var closesOverlay = a.classList.contains('ov-close');
+    if (!opensOverlay && !closesOverlay) return;
+    e.preventDefault();
+    window.location.replace(hash);
+  });
+})();
+
 /* Back links on subpages: return to the previous page on this site, else the link's own fallback. */
 (function () {
   document.querySelectorAll('a[data-back]').forEach(function (a) {
