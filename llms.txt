@@ -11,7 +11,7 @@ Services:
 - Remediation: $150 an hour with a ten-hour minimum; problems fixed in priority order as pull requests the client approves. Fixed-price packages for pre-seed teams, from $1,500. Optional: the report is complete on its own.
 - Ongoing Governance: from $3,000 a month, three months then month to month, after an inspection. A monthly re-inspection of new and changed code, a monthly call and at least 6 hours a month for design reviews, questions and the client's next hire.
 
-Access is read-only, with a mutual NDA as standard. Code is read through Anthropic's commercial API, which by its terms does not train on it, and known secret formats are masked before any code reaches it. The engine behind the work is Camerata, source-available on GitHub; it has been calibrated on test repos but has not yet run on a large client codebase. An inspection is not a compliance certification (SOC 2, HIPAA and PCI are separate processes).
+Access is read-only, with a mutual NDA as standard. Code is read through Anthropic's commercial API, which by its terms does not train on it, and known secret formats are masked before any code reaches it. The engine behind the work is Camerata, source-available on GitHub. It has run on test repos and on one real codebase of about 200,000 lines across 13 repositories; that inspection is still in review. An inspection is not a compliance certification (SOC 2, HIPAA and PCI are separate processes).
 
 ## Pages
 
