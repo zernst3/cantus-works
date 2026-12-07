@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before you raise: what an inspection of a Lovable app checks | Cantus Works</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F7F7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="What a Cantus Works inspection of a Lovable app checks before you raise or sign a customer: row-level security, keys in the browser, payment webhooks and permissions that only live in the interface.">
+<meta property="og:title" content="Before you raise: what an inspection of a Lovable app checks">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://cantusworks.com/lovable-app-inspection">
+<meta property="og:description" content="What a Cantus Works inspection of a Lovable app checks before you raise or sign a customer: row-level security, keys in the browser, payment webhooks and permissions that only live in the interface.">
+<meta property="og:url" content="https://cantusworks.com/lovable-app-inspection">
+<meta property="og:site_name" content="Cantus Works">
+<meta property="og:image" content="https://cantusworks.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=20261129a">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0110ca8d-b614-43de-983e-fb62bd26c7d7" data-domains="cantusworks.com"></script>
+</head>
+<body>
+
+<header class="site" id="hdr">
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="/"><img src="logo-mark.svg" width="28" height="28" alt="">CANTUS WORKS</a>
+    <div class="nav-right">
+      <nav class="navlinks" aria-label="Sections">
+        <a href="/#services">Services</a>
+        <a href="/blog">Blog</a>
+      </nav>
+      <a class="btn btn-solid btn-sm" href="/quote" data-umami-event="quote-click" data-umami-event-need="general">Get your quote</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<article class="post-article">
+  <div class="wrap article-wrap">
+    <p class="back-row"><a class="back-link" href="/blog" data-back>&larr; Back</a></p>
+    <p class="eyebrow"><a href="/blog">Blog</a></p>
+    <h1>Before you raise: what an inspection of a Lovable app checks</h1>
+    <p class="lede">Lovable gets a real product in front of customers remarkably fast. What it can't know is the shape of your whole business: who should see which rows, which keys must never reach the browser and what happens when a payment provider sends the same event twice. Those are the places I look first when I inspect a Lovable app.</p>
+    <p>An inspection reads every source file in your repository against written rules for your stack, drawn from a library of over 400. A Lovable app is usually React and Vite on the front end with Supabase behind it, and a whole group of the rules is written for Supabase alone. Here is what that means in practice.</p>
+    <h2>Your database decides who can read and change each row.</h2>
+    <p>Supabase protects your data with row-level security: rules in the database that decide which rows each user can read and change. When a table has it switched off, or has a policy that lets anyone through, anyone with your public key can read that table straight from the browser, whatever your interface hides.</p>
+    <p>The inspection checks that every table your app exposes has row-level security switched on, that no policy waves everyone through, that no policy trusts profile data users can edit themselves, that views don't quietly skip the rules of the tables underneath them and that database functions which run with elevated rights and write data check who is calling them.</p>
+    <h2>Some keys must never reach the browser.</h2>
+    <p>Anything your front end can read, every visitor can read. Vite ships any setting whose name starts with <code>VITE_</code> to the browser, so a secret with that prefix is public the moment you deploy. The same goes for Supabase's service role key, which skips row-level security entirely.</p>
+    <p>The inspection checks that no secret carries a public prefix, that the service role key never appears in code that runs in the browser and that no credential is written into the code itself. It also searches the files it doesn't read, such as lockfiles and generated code, for leaked secrets.</p>
+    <h2>A payment can arrive twice, or be faked.</h2>
+    <p>Stripe sends events to your app through webhooks, and it can send the same event more than once. If your handler doesn't remember which events it has already processed, a customer can be credited twice or an order shipped twice. If it doesn't verify Stripe's signature, anyone who finds the address can send a fake "payment succeeded".</p>
+    <p>The inspection checks that every payment webhook verifies the provider's signature before trusting the event and that each event is applied once, however many times it arrives. It also checks that the amount charged comes from your server, not from the browser. Those checks read your Supabase edge functions too.</p>
+    <h2>A hidden button is not a permission.</h2>
+    <p>If the only thing stopping a user is the interface, anyone can call your database or your edge function directly. The inspection checks that every decision about who can do what is made on the server or in the database, with the interface only reflecting it.</p>
+    <h2>Rules set in the Supabase dashboard can be inspected too.</h2>
+    <p>Many Lovable apps have security rules that were set in the Supabase dashboard and never written into the code. Before the inspection I ask for an export of your database's structure and rules, so the inspection reads what your live database enforced on the day you exported it, not just what the repository says.</p>
+    <h2>What you get is a report I sign.</h2>
+    <p>Every problem is traced to where it applies, with the suggested fix, ordered by what to fix first. The report also tells you exactly what was read and what wasn't, and lists the good practices your code already follows. A non-technical investor can read the summary, and a technical reviewer can check every finding against the rule it breaks.</p>
+    <p>Priced by size, from $3,000 up to 50,000 lines. See what a report looks like in <a href="sample/cantus-works-sample.pdf" data-umami-event="sample-download-pdf" target="_blank" rel="noopener">the sample report</a>, or read <a href="/inspection-checks">everything an inspection checks</a>.</p>
+    <div class="article-cta"><a class="btn btn-solid btn-lg" href="/quote" data-umami-event="quote-click" data-umami-event-need="general">Get your quote</a></div>
+  </div>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <img class="foot-mark" src="logo-mark.svg" width="36" height="36" alt="">
+      <p class="foot-name">Cantus Works</p>
+      <p>Cantus is Latin for song, and a cantus firmus is the fixed melody every other voice in a piece is written against.</p>
+      <p><a href="https://www.linkedin.com/in/zernst3/" target="_blank" rel="noopener">Zachary Ernst</a></p>
+      <p><a href="mailto:hello@cantusworks.com">hello@cantusworks.com</a></p>
+      <p><a href="https://github.com/zernst3" target="_blank" rel="noopener">GitHub</a></p>
+      <p><a href="https://www.linkedin.com/company/cantusworks" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+    <nav aria-label="Footer sections">
+      <ul>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#receive">What you receive</a></li>
+        <li><a href="/#who">Who reads your code</a></li>
+        <li><a href="/#questions">Questions</a></li>
+        <li><a href="/blog">Blog</a></li>
+      </ul>
+    </nav>
+    <div>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li>&copy; 2026</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-credit">
+    <span class="foot-credit-label">Website by</span>
+    <a class="foot-credit-link" href="https://agenciacontesta.com/" target="_blank" rel="noopener">
+      <span>Contesta</span>
+      <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script src="site.js?v=20261128a"></script>
+</body>
+</html>

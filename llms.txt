@@ -4,7 +4,7 @@
 
 Cantus Works is a one-person practice run by Zachary Ernst in New York. It offers security review and technical due diligence in one signed report. Every source file is read against the security and architecture rules that apply to the stack, drawn from a library of over 400. Every problem is traced to where it applies, with the suggested fix. Zachary Ernst researches every critical problem and every call the engine isn't sure of, decides on what he finds and signs the report.
 
-Deepest today on Next.js and Supabase. Rules also cover Firebase (including Flutter apps), Python, C#, Go, Java, Ruby and Rust.
+The rules include a full group for Supabase, covering row-level security, keys exposed to the browser and database functions that write data, and cover Next.js, React apps built with Vite (what Lovable produces), Vue, Angular, Firebase (including Flutter apps), Python, C#, Go, Java, Ruby and Rust.
 
 Services:
 - Codebase Inspection: from $3,000, priced by the size of the codebase: $3,000 up to 50,000 lines, then $20 for every 1,000 lines up to 300,000 and $30 for every 1,000 lines above that. That comes to about $4,000 at 100,000 lines, $5,000 at 150,000, $8,000 at 300,000 and $11,000 at 400,000; the quote gives a fixed price from Zachary Ernst's own count of the files the inspection reads. The price covers the whole codebase, not one area such as database permissions: every source file read, every problem traced to where it applies with the suggested fix and a signed report a client can hand to an investor or a new engineer. Hand-written code, tests, config, templates, styles and docs are read and counted; generated files, lockfiles and vendored libraries are not read or counted, but they are still searched for leaked secrets and lockfiles are checked for known vulnerable packages. Anything agreed to be left out stays out of the inspection entirely. One to two weeks for most codebases, with a walkthrough call.
@@ -19,6 +19,7 @@ Access is read-only, with a mutual NDA as standard. Code is read through Anthrop
 - [What a Cantus Works inspection checks](https://cantusworks.com/inspection-checks): the areas every inspection covers, and three of the rules exactly as the engine reads them
 - [How Camerata works](https://cantusworks.com/how-camerata-works): the engine behind every inspection, and why one person still signs every report
 - [What's in an inspection report](https://cantusworks.com/whats-in-an-inspection-report): the PDF, the workbook and the files, and what a founder, an investor and a new engineer each do with them
+- [Before you raise: what an inspection of a Lovable app checks](https://cantusworks.com/lovable-app-inspection): row-level security, keys in the browser, payment webhooks, permissions checked only in the interface and rules set in the Supabase dashboard
 - [The checkout bug a pattern scanner won't flag](https://cantusworks.com/checkout-price-from-the-browser): a checkout that charges whatever the browser sends, and how to fix it
 - [Get a quote](https://cantusworks.com/quote): a fixed price and a delivery date within two business days
 
