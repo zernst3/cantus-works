@@ -2,7 +2,7 @@
 
 > Code inspections for startups: every source file read against written rules, with every call that matters researched and decided by the engineer behind the report.
 
-Cantus Works is a one-person practice run by Zachary Ernst in New York. It offers security review and technical due diligence in one report he reviews himself. Every source file is read against the security and architecture rules that apply to the stack, drawn from a library of over 400. Every problem is traced to where it applies, with the suggested fix. Zachary Ernst researches every critical problem and every call the engine isn't sure of, decides on what he finds and signs the report.
+Cantus Works is a one-person practice run by Zachary Ernst in New York. It offers security review and technical due diligence in one report he reviews himself. Every source file is read against the security and architecture rules that apply to the stack, drawn from a library of over 400. Every problem is traced to where it applies, with the suggested fix. Zachary Ernst researches every major problem and every call the engine isn't sure of, decides on what he finds and signs the report.
 
 The rules include a full group for Supabase, covering row-level security, keys exposed to the browser and database functions that write data, and cover Next.js, React apps built with Vite (what Lovable produces), Vue, Angular, Firebase (including Flutter apps), Python, C#, Go, Java, Ruby and Rust.
 
@@ -17,7 +17,7 @@ Access is read-only, with a mutual NDA as standard. Code is read through Anthrop
 
 - [Home](https://cantusworks.com/): the services, prices, what a client receives and the FAQ
 - [What a Cantus Works inspection checks](https://cantusworks.com/inspection-checks): the areas every inspection covers, and three of the rules exactly as the engine reads them
-- [How Camerata works](https://cantusworks.com/how-camerata-works): the engine behind every inspection, and why one person still reviews every critical problem
+- [How Camerata works](https://cantusworks.com/how-camerata-works): the engine behind every inspection, and why one person still reviews every major problem
 - [What's in an inspection report](https://cantusworks.com/whats-in-an-inspection-report): the PDF, the workbook and the files, and what a founder and a new engineer each do with them
 - [Before you raise: what an inspection of a Lovable app checks](https://cantusworks.com/lovable-app-inspection): row-level security, keys in the browser, payment webhooks, permissions checked only in the interface and rules set in the Supabase dashboard
 - [The checkout bug a pattern scanner won't flag](https://cantusworks.com/checkout-price-from-the-browser): a checkout that charges whatever the browser sends, and how to fix it
