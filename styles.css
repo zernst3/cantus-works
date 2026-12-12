@@ -726,7 +726,7 @@ main > section.hero > .wrap { width: 100%; }
 .doc-kpis .k-well, .pill.k-well { background: rgba(24, 163, 116, 0.1); }
 .doc-foot { position: absolute; left: 24px; right: 24px; bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 14px; border-top: 1px solid var(--line); }
 .doc-sign { font: italic 600 17px/1 var(--display); color: var(--accent-deep); }
-.doc-stamp { font: 700 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--vivid); padding: 6px 8px; border: 1.5px solid var(--vivid); border-radius: 6px; transform: rotate(-5deg); }
+.doc-stamp { font: 700 10px/1.3 var(--mono); letter-spacing: .14em; text-align: center; text-wrap: balance; text-transform: uppercase; color: var(--vivid); padding: 6px 8px; border: 1.5px solid var(--vivid); border-radius: 6px; transform: rotate(-5deg); }
 
 .xls-grid { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font: 11.5px/1 var(--mono); }
 .xls-row { display: grid; grid-template-columns: 30px 1fr 104px; align-items: center; border-top: 1px solid var(--line); transition: background .3s, opacity .3s; }
