@@ -2,7 +2,8 @@
    One number, state.c (0..3), says which card is in front; layout() places every card from it:
    the front card large and flat, the others pushed back, scaled down and turned in perspective.
    Desktop: the section pins and scrolling moves state.c, snapping to each card.
-   Small or short screens: it advances on its own while on screen, plus swipe and tap.
+   Small or short screens: it advances on its own while on screen, slowly enough to read each card;
+   a tap, swipe or dot holds the chosen card until the section scrolls off screen.
    Cards fly in from the left once, then keep a slow float; the front card tilts toward the pointer. */
 (function () {
   var how = document.getElementById('how');
@@ -100,39 +101,58 @@
     return function () { pinEl.removeEventListener('click', onClick); };
   });
 
-  /* small or short screens: step on its own every few seconds while visible; swipe or tap to move */
+  /* small or short screens: step on its own while visible, holding each card long enough to read it
+     (about 2.5 s plus 0.28 s a word, at least 8 s); pause while the pointer is over the cards.
+     A tap, swipe or dot click takes over: the chosen card stays until the section is scrolled
+     off screen, and the auto-advance resumes the next time it comes into view. */
   mm.add('(max-width: 899px), (max-height: 699px)', function () {
-    var timer = null;
-    function goTo(i) {
-      gsap.to(state, { c: i, duration: 0.9, ease: 'power3.inOut', onUpdate: layout, overwrite: true });
-      restart();
+    var timer = null, visible = false, held = false, hovering = false;
+    var dwell = steps.map(function (s) {
+      var words = (s.textContent || '').trim().split(/\s+/).length;
+      return Math.max(8000, 2500 + words * 280);
+    });
+    function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+    function schedule() {
+      stop();
+      if (visible && !held && !hovering) timer = setTimeout(next, dwell[Math.max(0, current)]);
     }
-    function next() { goTo(current >= last ? 0 : current + 1); }
-    function restart() { if (timer) { clearInterval(timer); timer = setInterval(next, 4000); } }
+    function goTo(i, byUser) {
+      if (byUser) { held = true; stop(); }
+      gsap.to(state, { c: i, duration: 0.9, ease: 'power3.inOut', onUpdate: layout, overwrite: true,
+        onComplete: schedule });
+    }
+    function next() { goTo(current >= last ? 0 : current + 1, false); }
     var vis = ScrollTrigger.create({
       trigger: stage, start: 'top 85%', end: 'bottom 15%',
       onToggle: function (self) {
-        clearInterval(timer); timer = null;
-        if (self.isActive) timer = setInterval(next, 4000);
+        visible = self.isActive;
+        if (!visible) held = false;
+        schedule();
       }
     });
+    function enter(e) { if (e.pointerType === 'mouse') { hovering = true; stop(); } }
+    function leave(e) { if (e.pointerType === 'mouse') { hovering = false; schedule(); } }
     var x0 = null;
     function down(e) { x0 = e.clientX; }
     function up(e) {
       if (x0 === null) return;
       var dx = e.clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) goTo(gsap.utils.clamp(0, last, current + (dx < 0 ? 1 : -1)));
+      if (Math.abs(dx) > 40) goTo(gsap.utils.clamp(0, last, current + (dx < 0 ? 1 : -1)), true);
       else {
         var s = e.target.closest('.how-step');
-        if (s && steps.indexOf(s) !== current) goTo(steps.indexOf(s));
+        if (s) goTo(steps.indexOf(s), true);
       }
     }
-    function onDot(e) { var d = e.target.closest('.how-dots i'); if (d) goTo(dots.indexOf(d)); }
+    function onDot(e) { var d = e.target.closest('.how-dots i'); if (d) goTo(dots.indexOf(d), true); }
+    stage.addEventListener('pointerenter', enter);
+    stage.addEventListener('pointerleave', leave);
     stage.addEventListener('pointerdown', down);
     stage.addEventListener('pointerup', up);
     pinEl.addEventListener('click', onDot);
     return function () {
-      clearInterval(timer); vis.kill();
+      stop(); vis.kill();
+      stage.removeEventListener('pointerenter', enter);
+      stage.removeEventListener('pointerleave', leave);
       stage.removeEventListener('pointerdown', down);
       stage.removeEventListener('pointerup', up);
       pinEl.removeEventListener('click', onDot);
