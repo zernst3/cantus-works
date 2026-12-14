@@ -5,13 +5,25 @@
   if (!sec || !window.gsap) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  /* pointer light on the dot grid; the glow follows by transform. At most one update per frame. */
+  /* pointer light on the dot grid, and the glow, both moved by transform: at most one update a frame,
+     and nothing repaints. The lit circle is a fixed mask; the dots inside move back the other way. */
   var glow = sec.querySelector('.final-glow'), px = 0, py = 0, queued = false;
+  var dotsEl = sec.querySelector('.final-dots'), lit = null, litDots = null;
+  if (dotsEl) {
+    lit = document.createElement('div'); lit.className = 'final-lit';
+    litDots = document.createElement('i'); lit.appendChild(litDots);
+    dotsEl.parentNode.insertBefore(lit, dotsEl.nextSibling);
+    sec.classList.add('final-js-lit');
+    var size = function () { litDots.style.width = sec.offsetWidth + 'px'; litDots.style.height = sec.offsetHeight + 'px'; };
+    size(); window.addEventListener('resize', size);
+  }
   function paint() {
     queued = false;
     var r = sec.getBoundingClientRect(), x = px - r.left, y = py - r.top;
-    sec.style.setProperty('--mx', x + 'px');
-    sec.style.setProperty('--my', y + 'px');
+    if (lit) {
+      lit.style.transform = 'translate3d(' + (x - 240) + 'px,' + (y - 240) + 'px,0)';
+      litDots.style.transform = 'translate3d(' + (240 - x) + 'px,' + (240 - y) + 'px,0)';
+    }
     if (glow) glow.style.transform = 'translate3d(' + (x - r.width * 0.5) + 'px,' + (y - r.height * 0.4) + 'px,0)';
   }
   sec.addEventListener('pointermove', function (e) {

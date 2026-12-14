@@ -58,7 +58,9 @@
     .fromTo('.report-caption', { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.4)
     .fromTo('.chip', { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, stagger: 0.18, ease: 'back.out(2.2)' }, 1.3)
     .add(startScan, 1.6)
-    .add(startFloat, 1.5);
+    .add(startFloat, 1.5)
+    /* the words only needed their own layers while rising in */
+    .add(function () { gsap.set('.hero h1 .w > span', { willChange: 'auto' }); }, 1.9);
 
   /* endless loops, paused while the hero is off screen (site.js fires cw:visibility) */
   var loops = [], heroVisible = true;

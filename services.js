@@ -90,6 +90,12 @@
     card.addEventListener('pointerleave', function () { focusWord(-1); });
     card.addEventListener('focusin', function () { focusWord(i); });
     card.addEventListener('focusout', function () { focusWord(-1); });
+    /* the spotlight is a fixed circle moved by transform (no repaint), at most once a frame */
+    var spot = document.createElement('span'); spot.className = 'svc-spot'; spot.setAttribute('aria-hidden', 'true');
+    var dot = document.createElement('i'); spot.appendChild(dot);
+    card.insertBefore(spot, card.firstChild);
+    card.classList.add('has-spot');
+    dot.style.transform = 'translate3d(' + (card.offsetWidth / 2) + 'px,0,0)';
     var px = 0, py = 0, queued = false;
     card.addEventListener('pointermove', function (e) {
       px = e.clientX; py = e.clientY;
@@ -98,8 +104,7 @@
       requestAnimationFrame(function () {
         queued = false;
         var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (px - r.left) + 'px');
-        card.style.setProperty('--my', (py - r.top) + 'px');
+        dot.style.transform = 'translate3d(' + (px - r.left) + 'px,' + (py - r.top) + 'px,0)';
       });
     });
   });

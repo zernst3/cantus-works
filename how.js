@@ -23,18 +23,26 @@
 
   how.classList.add('how-3d');
 
+  /* Each scroll frame only moves composited layers: the card width is measured on resize, not per
+     frame; the shade behind each card is its own element whose opacity is set directly; z-index and
+     shade are written only when they change. Nothing inside a card repaints while the cards turn. */
+  var cardW = steps[0].offsetWidth;
+  var shades = cards.map(function (c) { var el = document.createElement('span'); el.className = 'how-shade'; c.appendChild(el); return el; });
+  var lastZ = [], lastShade = [];
   function layout() {
-    var w = steps[0].offsetWidth;
+    var w = cardW;
     steps.forEach(function (s, i) {
       var d = i - state.c, a = Math.abs(d), side = d < 0 ? -1 : 1;
       gsap.set(s, {
         x: a <= 1 ? d * w * 0.6 : side * (w * 0.6 + (a - 1) * w * 0.28),
         z: -Math.min(a, 3) * 170,
         rotationY: -gsap.utils.clamp(-1, 1, d) * 42,
-        scale: 1 - Math.min(a, 2) * 0.09,
-        zIndex: 100 - Math.round(a * 10)
+        scale: 1 - Math.min(a, 2) * 0.09
       });
-      s.style.setProperty('--shade', (Math.min(a, 2) * 0.17).toFixed(3));
+      var z = 100 - Math.round(a * 10);
+      if (z !== lastZ[i]) { s.style.zIndex = z; lastZ[i] = z; }
+      var sh = (Math.min(a, 2) * 0.17).toFixed(3);
+      if (sh !== lastShade[i]) { shades[i].style.opacity = sh; lastShade[i] = sh; }
     });
     var i = Math.round(state.c);
     if (i !== current) {
@@ -46,7 +54,7 @@
     }
   }
   layout();
-  window.addEventListener('resize', layout);
+  window.addEventListener('resize', function () { cardW = steps[0].offsetWidth; layout(); });
 
   /* the cards' endless float rests while the section is off screen (site.js fires cw:visibility) */
   var floats = [], howVisible = true;
