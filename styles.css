@@ -231,15 +231,15 @@ main > section.hero > .wrap { width: 100%; }
   pointer-events: none; overflow: visible;
   filter: blur(38px); opacity: .9;
   animation: bandSway 15s ease-in-out infinite alternate;
+  will-change: transform; /* blurred once, then only moved: the band never repaints while it sways */
 }
 @keyframes bandSway {
   from { transform: translate3d(-1.4%, -1.8%, 0) rotate(-0.9deg); }
   to { transform: translate3d(1.6%, 1.6%, 0) rotate(0.9deg); }
 }
-.cw-band-base { animation: bandBreathe 12s ease-in-out infinite alternate; }
-.cw-band-flow { animation: bandBreathe 12s ease-in-out infinite alternate, bandFlow 17s linear infinite; }
-@keyframes bandBreathe { from { stroke-width: 98; } to { stroke-width: 138; } }
-@keyframes bandFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -2480; } }
+/* The band's stroke used to breathe and flow, which repainted and re-blurred the whole hero every
+   frame and made large screens lag (2026-12-13). It now holds the middle width and only sways. */
+.cw-band-base, .cw-band-flow { stroke-width: 118; }
 .hero-stroke {
   position: absolute; left: -8vw; right: -8vw; bottom: 22px; height: 1.5px; /* sits in the hero's bottom padding, below the buttons at any screen size */
   background: linear-gradient(90deg,
@@ -324,9 +324,8 @@ main > section.hero > .wrap { width: 100%; }
 }
 .report {
   position: relative;
-  background: linear-gradient(158deg, rgba(232, 240, 251, 0.82), rgba(255, 255, 255, 0.86) 70%);
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  /* nearly opaque, so no backdrop blur: re-blurring the moving band behind a bobbing card every frame cost far more than it showed */
+  background: linear-gradient(158deg, rgba(232, 240, 251, 0.9), rgba(255, 255, 255, 0.93) 70%);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--r-lg);
   box-shadow:
@@ -990,7 +989,8 @@ main > section.final {
   mask-image: radial-gradient(circle 240px at var(--mx, -999px) var(--my, -999px), #000, transparent 70%);
 }
 .final-glow {
-  position: absolute; width: 640px; height: 640px; left: calc(var(--mx, 50%) - 320px); top: calc(var(--my, 40%) - 320px);
+  position: absolute; width: 640px; height: 640px; left: calc(50% - 320px); top: calc(40% - 320px);
+  will-change: transform; /* final.js moves it with a transform, so it never repaints */
   border-radius: 50%; background: radial-gradient(closest-side, rgba(12, 34, 242, 0.35), transparent); filter: blur(30px);
 }
 .final-inner { position: relative; z-index: 1; text-align: center; }
@@ -1150,6 +1150,9 @@ main > section.blog-list { padding: clamp(24px, 4vw, 40px) 0 clamp(64px, 9vw, 10
   .btn { white-space: normal; }
   .wordmark { font-size: 13px; letter-spacing: 0.12em; gap: 8px; }
 }
+
+/* ---------- endless loops rest while their section is off screen (site.js sets .is-offscreen) ---------- */
+.is-offscreen, .is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
 
 /* ---------- reduced motion: no animation, no smooth scroll, nothing hidden ---------- */
 @media (prefers-reduced-motion: reduce) {

@@ -59,6 +59,19 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- endless loops rest while their section is off screen ----------
+     Each top-level section gets .is-offscreen while it's out of view (CSS pauses its animations) and
+     fires 'cw:visibility' so hero.js and how.js can pause their GSAP loops too. */
+  if ('IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.classList.toggle('is-offscreen', !e.isIntersecting);
+        e.target.dispatchEvent(new CustomEvent('cw:visibility', { detail: { visible: e.isIntersecting } }));
+      });
+    }, { rootMargin: '150px 0px' });
+    document.querySelectorAll('main > section').forEach(function (s) { sio.observe(s); });
+  }
+
 })();
 
 /* Overlays open and close by URL hash (CSS :target). Swap the hash in place rather than adding a

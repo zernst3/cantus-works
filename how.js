@@ -48,6 +48,13 @@
   layout();
   window.addEventListener('resize', layout);
 
+  /* the cards' endless float rests while the section is off screen (site.js fires cw:visibility) */
+  var floats = [], howVisible = true;
+  how.addEventListener('cw:visibility', function (e) {
+    howVisible = e.detail.visible;
+    floats.forEach(function (t) { howVisible ? t.resume() : t.pause(); });
+  });
+
   /* entrance: cards fly in from off the left edge, the far one first, tilted and blurred by speed */
   gsap.fromTo(cards, {
     x: function (i) { return -(window.innerWidth * 0.6 + i * 90); },
@@ -61,7 +68,9 @@
     onComplete: function () {
       /* then a slow float, each card on its own phase */
       cards.forEach(function (card, i) {
-        gsap.to(card, { y: -9, duration: 2.4 + i * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        var t = gsap.to(card, { y: -9, duration: 2.4 + i * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        floats.push(t);
+        if (!howVisible) t.pause();
       });
     }
   });

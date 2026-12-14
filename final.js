@@ -5,11 +5,18 @@
   if (!sec || !window.gsap) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  /* pointer light on the dot grid */
+  /* pointer light on the dot grid; the glow follows by transform. At most one update per frame. */
+  var glow = sec.querySelector('.final-glow'), px = 0, py = 0, queued = false;
+  function paint() {
+    queued = false;
+    var r = sec.getBoundingClientRect(), x = px - r.left, y = py - r.top;
+    sec.style.setProperty('--mx', x + 'px');
+    sec.style.setProperty('--my', y + 'px');
+    if (glow) glow.style.transform = 'translate3d(' + (x - r.width * 0.5) + 'px,' + (y - r.height * 0.4) + 'px,0)';
+  }
   sec.addEventListener('pointermove', function (e) {
-    var r = sec.getBoundingClientRect();
-    sec.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    sec.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    px = e.clientX; py = e.clientY;
+    if (!queued) { queued = true; requestAnimationFrame(paint); }
   });
 
   /* magnetic button: leans toward the pointer while it's near */

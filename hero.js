@@ -60,9 +60,17 @@
     .add(startScan, 1.6)
     .add(startFloat, 1.5);
 
+  /* endless loops, paused while the hero is off screen (site.js fires cw:visibility) */
+  var loops = [], heroVisible = true;
+  function loop(t) { loops.push(t); if (!heroVisible) t.pause(); return t; }
+  hero.addEventListener('cw:visibility', function (e) {
+    heroVisible = e.detail.visible;
+    loops.forEach(function (t) { heroVisible ? t.resume() : t.pause(); });
+  });
+
   /* ---------- scan pass, then the critical pill pings ---------- */
   function startScan() {
-    gsap.timeline({ repeat: -1, repeatDelay: 5 })
+    loop(gsap.timeline({ repeat: -1, repeatDelay: 5 }))
       .set(scan, { yPercent: -100, top: 0, opacity: 1 })
       .to(scan, { top: '100%', duration: 1.6, ease: 'power1.inOut' })
       .to(scan, { opacity: 0, duration: 0.3 }, '-=0.3')
@@ -72,10 +80,10 @@
   /* ---------- float: card bobs, ground shadow breathes against it, chips drift ---------- */
   function startFloat() {
     var float = { duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1 };
-    gsap.to('.report-float', Object.assign({ y: -18, rotation: 0.5 }, float));
-    gsap.to('.report-shadow', Object.assign({ scaleX: 0.8, opacity: 0.5 }, float));
-    gsap.to('.chip-a', { y: -10, duration: 2.7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    gsap.to('.chip-b', { y: 9, x: -4, duration: 3.9, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.4 });
+    loop(gsap.to('.report-float', Object.assign({ y: -18, rotation: 0.5 }, float)));
+    loop(gsap.to('.report-shadow', Object.assign({ scaleX: 0.8, opacity: 0.5 }, float)));
+    loop(gsap.to('.chip-a', { y: -10, duration: 2.7, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+    loop(gsap.to('.chip-b', { y: 9, x: -4, duration: 3.9, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.4 }));
   }
 
   /* ---------- pointer tilt (desktop with a real pointer only) ---------- */

@@ -90,10 +90,17 @@
     card.addEventListener('pointerleave', function () { focusWord(-1); });
     card.addEventListener('focusin', function () { focusWord(i); });
     card.addEventListener('focusout', function () { focusWord(-1); });
+    var px = 0, py = 0, queued = false;
     card.addEventListener('pointermove', function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      px = e.clientX; py = e.clientY;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (px - r.left) + 'px');
+        card.style.setProperty('--my', (py - r.top) + 'px');
+      });
     });
   });
 
