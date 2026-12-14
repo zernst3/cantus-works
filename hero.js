@@ -71,8 +71,8 @@
   /* ---------- scan pass, then the critical pill pings ---------- */
   function startScan() {
     loop(gsap.timeline({ repeat: -1, repeatDelay: 5 }))
-      .set(scan, { yPercent: -100, top: 0, opacity: 1 })
-      .to(scan, { top: '100%', duration: 1.6, ease: 'power1.inOut' })
+      .set(scan, { yPercent: -100, y: 0, opacity: 1 })
+      .to(scan, { y: function () { return scan.parentElement.offsetHeight; }, duration: 1.6, ease: 'power1.inOut' })
       .to(scan, { opacity: 0, duration: 0.3 }, '-=0.3')
       .add(function () { crit.classList.add('ping'); }, 0.45);
   }

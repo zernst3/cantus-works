@@ -226,12 +226,18 @@ main > section.hero {
 }
 main > section.hero > .wrap { width: 100%; }
 .hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+/* The wrapper sways; the band inside is blurred when it's painted, once. Moving an already blurred
+   picture costs almost nothing, where a blur on the moving element itself is redone every frame
+   across the whole hero, which made large screens lag (2026-12-13). */
+.hero-band-move {
+  position: absolute; inset: 0; pointer-events: none;
+  animation: bandSway 15s ease-in-out infinite alternate;
+  will-change: transform;
+}
 .hero-band {
   position: absolute; inset: 0; width: 100%; height: 100%;
   pointer-events: none; overflow: visible;
   filter: blur(38px); opacity: .9;
-  animation: bandSway 15s ease-in-out infinite alternate;
-  will-change: transform; /* blurred once, then only moved: the band never repaints while it sways */
 }
 @keyframes bandSway {
   from { transform: translate3d(-1.4%, -1.8%, 0) rotate(-0.9deg); }
