@@ -1219,7 +1219,11 @@ main > section.blog-list { padding: clamp(24px, 4vw, 40px) 0 clamp(64px, 9vw, 10
 .rule-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .article-cta { margin-top: 44px; }
 .post-article .sources { padding-left: 20px; margin: 0; display: grid; gap: 6px; }
-.post-article .sources li { font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.post-article .sources li { font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; scroll-margin-top: 120px; }
+.post-article .sources li:target { background: var(--accent-mist); border-radius: 4px; }
+.cite-ref { font-size: 0.7em; line-height: 0; vertical-align: super; margin-left: 1px; }
+.cite-ref a.cite { color: var(--vivid); font-weight: 600; text-decoration: none; }
+.cite-ref a.cite:hover { text-decoration: underline; }
 .post h2 a { color: inherit; text-decoration: none; }
 .read-more { font-weight: 600; color: var(--vivid); text-decoration: none; }
 .ov { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15,24,38,.45); padding: 16px; overflow-y: auto; }
