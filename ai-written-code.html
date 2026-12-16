@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What AI-written code gets wrong, and what a founder can do about each problem | Cantus Works</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F7F7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Four problems the research keeps finding when AI writes most of an app, and what a founder can do about each one this week.">
+<meta property="og:title" content="What AI-written code gets wrong, and what a founder can do about each problem">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://cantusworks.com/ai-written-code">
+<meta property="og:description" content="Four problems the research keeps finding when AI writes most of an app, and what a founder can do about each one this week.">
+<meta property="og:url" content="https://cantusworks.com/ai-written-code">
+<meta property="og:site_name" content="Cantus Works">
+<meta property="og:image" content="https://cantusworks.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=20261215a">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0110ca8d-b614-43de-983e-fb62bd26c7d7" data-domains="cantusworks.com"></script>
+</head>
+<body>
+
+<header class="site" id="hdr">
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="/"><img src="logo-mark.svg" width="28" height="28" alt="">CANTUS WORKS</a>
+    <div class="nav-right">
+      <nav class="navlinks" aria-label="Sections">
+        <a href="/#services">Services</a>
+        <a href="/blog">Blog</a>
+      </nav>
+      <a class="btn btn-solid btn-sm" href="/quote" data-umami-event="quote-click" data-umami-event-need="general">Get your quote</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<article class="post-article">
+  <div class="wrap article-wrap">
+    <p class="back-row"><a class="back-link" href="/blog" data-back>&larr; Back</a></p>
+    <p class="eyebrow"><a href="/blog">Blog</a></p>
+    <h1>What AI-written code gets wrong, and what a founder can do about each problem</h1>
+    <p class="lede">AI tools now write code that's almost always syntactically correct, and most of what they build works when you click through it. The problems are in what working code doesn't show you, and each one has something a founder can start on this week.</p>
+    <p>I build with AI agents myself, and they wrote nearly all of the code in the budgeting app I made this year. I'd make the same choice again, so I'm not going to argue that anyone should go back to typing every line by hand. What follows is what the research keeps finding when AI writes most of a codebase, and what I'd do about each problem if it were my app.</p>
+
+    <h2>Code that works can still be insecure, and newer models haven't closed that gap</h2>
+    <p>In 2025 Veracode, a company that sells security scanning, gave a set of coding tasks to more than 100 models and checked the code that came back. In its July 2026 follow-up, the models produced syntactically correct code nearly 100 percent of the time, but the average security pass rate was 56 percent, barely changed from 55 percent the year before. The best model in that snapshot reached 68 percent. The 2025 report found that security performance stayed flat regardless of model size, so I wouldn't count on the next model to fix it.</p>
+    <p>Veracode has a stake in the answer, and its tasks are short exercises rather than whole apps. Still, the shape of the result matches what I'd expect: a model writes what you asked for, and a working screen never tells you that the code behind it trusts the wrong input.</p>
+    <p>What I'd do is run a free scanner on every change. Semgrep's community edition and GitHub's Dependabot both cost nothing to start, and they catch a lot of known patterns and known vulnerable packages. Then I'd write tests that try to break the few paths that matter most: sign-in, payments and anything that returns another user's data. Those are the places where valid code can still check the wrong thing, and a scanner can't know what your app is for.</p>
+
+    <h2>The database is often left open because nobody told it to check who's asking</h2>
+    <p>Many AI app builders put the app on Supabase, where the browser talks to the database directly. What keeps one user out of another user's data there is row-level security: rules inside the database that decide which rows each signed-in user can read or change. If a table doesn't have them, anyone with the app's public key can query it.</p>
+    <p>In May 2025 a researcher who works at Replit, a Lovable competitor, published a scan of 1,645 projects from Lovable's public showcase and found 170 with inadequate row-level security, about 10 percent. It was filed as <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-48757" target="_blank" rel="noopener">CVE-2025-48757</a> with a severity score of 9.3 out of 10. Lovable disputes the record, and one scan of one showcase isn't a rate for every app, but the failure it describes is easy to make with any tool that lets the browser reach the database.</p>
+    <p>This is also one of the easiest problems to check, because Supabase's dashboard has a Security Advisor that flags any table in the public schema with row-level security turned off, so I'd open that first. Then I'd sign in as a second test user and try to read and change the first user's rows. Turning row-level security on without writing any rules means the app's public key can no longer read or change anything, which is safe but breaks the app, so the real work is writing a rule for each table that matches who should see what.</p>
+
+    <h2>AI makes adding code cheap, and the cleanup is what gets skipped</h2>
+    <p>GitClear, which sells code analytics, looked at 153 million changed lines from 2020 to 2023 as AI assistants spread. Moved code, its sign that someone reorganized existing code rather than adding more, fell from 25.0 percent of changes to 16.9 percent. Copied and pasted code rose from 8.3 percent to 10.5 percent, and churn, GitClear's measure of lines reverted or updated less than two weeks after being written, rose from 3.3 percent to 5.5 percent. Its 2025 update, on 211 million lines, put moved code under 10 percent in 2024 and copied code at 12.3 percent. That's a correlation with the rise of AI tools, not proof that they caused it.</p>
+    <p>A 2026 study of 302,600 AI-authored commits across 6,299 GitHub repositories is more direct. Between 7.5 and 14.8 percent of each assistant's commits introduced at least one issue, most of them code smells (89.3 percent), the kind of problem that makes code harder to change rather than wrong. At the latest version of each repository, 22.7 percent of those issues were still there.</p>
+    <p>None of that breaks an app on the day it ships, but it's what makes each new feature take longer than the last one did. On a past project I watched agents solve the same problem several different ways, and no amount of examples in the prompt brought them in line. What worked was turning the rules into checks the build enforces: a lint rule that blocks a database call outside the one module allowed to make it, a type check, a test that fails. I'd also tell the agent to search for an existing function before writing a new one, and I'd keep a short written list of known debt and pay down one item with every feature.</p>
+
+    <h2>Teams ship more with AI, and stability is what the evidence says suffers</h2>
+    <p>Field experiments with 4,867 developers found that those given an AI assistant completed 26 percent more tasks, with the biggest gains for less experienced developers. Those studies measured how much work got done rather than how the code held up afterward, though, and the longer-running surveys point the other way on stability.</p>
+    <p>Google's DORA research program surveys software teams every year. Its 2024 report estimated that for every 25 percent increase in AI adoption, delivery throughput dropped 1.5 percent and delivery stability dropped 7.2 percent. By 2025, with about 5,000 responses, throughput had turned positive, but instability was still worse. The 2025 report's summary is that AI magnifies whatever a team already has, its strengths and its dysfunctions alike.</p>
+    <p>The review load moves too. A study of open-source projects that adopted GitHub Copilot found core developers reviewing 6.5 percent more code while writing 19 percent less original code of their own. Someone still has to read what the agent wrote, and on a small team that someone is usually the founder or the one engineer.</p>
+    <p>My answer to that is to let the checks do most of the reading. Every change the agents make has to pass unit tests, end-to-end tests that run the app the way a user would, tests that click through the main screens and screenshot comparisons that catch a page that changed when it shouldn't have. Those checks look at the whole app on every change, not just the lines that changed, and each time something gets past them I add a check so the same problem can't get through again. They get stronger with every feature, and they let me build at the speed the agents make possible while knowing the app still does what it should.</p>
+
+    <h2>Where I'd start if it were my app</h2>
+    <p>If I had built an app this way and people were starting to rely on it, I'd open the database's security advisor and test access with a second account today, since that's an afternoon of work and it covers the most serious failure. This week I'd put a free scanner on every change and write tests that try to break sign-in, payments and access to other users' data. After that I'd turn the conventions I keep repeating to the agent into checks the build enforces, and I'd keep using the agents for everything else.</p>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://www.veracode.com/blog/genai-code-security-report/" target="_blank" rel="noopener">Veracode, 2025 GenAI Code Security Report</a>, July 30, 2025</li>
+      <li><a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/" target="_blank" rel="noopener">Veracode, 2026 GenAI Code Security Report</a>, July 28, 2026</li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-48757" target="_blank" rel="noopener">NVD, CVE-2025-48757</a> (disputed by the vendor)</li>
+      <li><a href="https://mattpalmer.io/posts/CVE-2025-48757/" target="_blank" rel="noopener">Matt Palmer, write-up of CVE-2025-48757</a>, May 29, 2025</li>
+      <li><a href="https://supabase.com/docs/guides/database/database-advisors" target="_blank" rel="noopener">Supabase, database advisors</a> (Security Advisor, lint 0013)</li>
+      <li><a href="https://www.gitclear.com/coding_on_copilot_data_shows_ais_downward_pressure_on_code_quality" target="_blank" rel="noopener">GitClear, Coding on Copilot</a> (2024)</li>
+      <li><a href="https://www.gitclear.com/ai_assistant_code_quality_2025_research" target="_blank" rel="noopener">GitClear, AI Assistant Code Quality</a> (2025)</li>
+      <li><a href="https://arxiv.org/abs/2603.28592" target="_blank" rel="noopener">Liu et al., Debt Behind the AI Boom</a>, arXiv 2603.28592 (v3, October 2026)</li>
+      <li><a href="https://www.microsoft.com/en-us/research/?p=1148213" target="_blank" rel="noopener">Cui, Demirer et al., three field experiments</a>, Management Science</li>
+      <li><a href="https://dora.dev/research/2024/dora-report/" target="_blank" rel="noopener">DORA, 2024 Accelerate State of DevOps Report</a></li>
+      <li><a href="https://dora.dev/research/2025/dora-report/" target="_blank" rel="noopener">DORA, 2025 State of AI-assisted Software Development</a></li>
+      <li><a href="https://arxiv.org/abs/2510.10165" target="_blank" rel="noopener">Xu et al., Copilot in open source</a>, arXiv 2510.10165</li>
+    </ul>
+  </div>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <img class="foot-mark" src="logo-mark.svg" width="36" height="36" alt="">
+      <p class="foot-name">Cantus Works</p>
+      <p>Cantus is Latin for song, and a cantus firmus is the fixed melody every other voice in a piece is written against.</p>
+      <p><a href="https://www.linkedin.com/in/zernst3/" target="_blank" rel="noopener">Zachary Ernst</a></p>
+      <p><a href="mailto:hello@cantusworks.com">hello@cantusworks.com</a></p>
+      <p><a href="https://github.com/zernst3" target="_blank" rel="noopener">GitHub</a></p>
+      <p><a href="https://www.linkedin.com/company/cantusworks" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+    <nav aria-label="Footer sections">
+      <ul>
+        <li><a href="/#how">How it works</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#receive">What you receive</a></li>
+        <li><a href="/#who">Who reads your code</a></li>
+        <li><a href="/#questions">Questions</a></li>
+        <li><a href="/blog">Blog</a></li>
+      </ul>
+    </nav>
+    <div>
+      <ul>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li>&copy; 2026</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-credit">
+    <span class="foot-credit-label">Website by</span>
+    <a class="foot-credit-link" href="https://agenciacontesta.com/" target="_blank" rel="noopener">
+      <span>Contesta</span>
+      <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script src="site.js?v=20261213p"></script>
+</body>
+</html>
