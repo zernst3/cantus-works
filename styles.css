@@ -455,6 +455,14 @@ main > section.hero > .wrap { width: 100%; }
   text-wrap: pretty;
 }
 .problem .lead { color: var(--ink); font-weight: 600; }
+.moments {
+  list-style: none; padding: 0; margin: var(--s5) 0 0; max-width: 46ch;
+  display: grid; gap: 10px;
+  font-size: clamp(17px, 2vw, 21px); font-weight: 500; line-height: 1.35;
+  color: var(--ink);
+}
+.moments li { padding-left: 1.1em; position: relative; text-wrap: pretty; }
+.moments li::before { content: ""; position: absolute; left: 0; top: .55em; width: .45em; height: .45em; border-radius: 50%; background: var(--vivid); }
 
 /* ---------- how it works: four step cards in a 3D coverflow ----------
    No JS or reduced motion: the cards sit in a plain row (a swipe row on small screens).
