@@ -100,14 +100,31 @@
 
   /* desktop: pin and let the scroll turn the cards, snapping to each one */
   mm.add('(min-width: 900px) and (min-height: 700px)', function () {
+    /* A click scrolls smoothly to the chosen card. The snap must land on that card: left to itself it
+       reads the smooth scroll's leftover speed as a push and carries on to the next card. So a click
+       sets target, the snap returns it, and any wheel, touch or key input hands control back. */
+    var target = null;
+    function release() { target = null; }
     var st = ScrollTrigger.create({
       trigger: pinEl, start: 'center center',
       end: function () { return '+=' + Math.round(window.innerHeight * 2.2); },
       pin: true, anticipatePin: 1, scrub: 0.8,
       animation: gsap.fromTo(state, { c: 0 }, { c: last, ease: 'none', onUpdate: layout }),
-      snap: { snapTo: 1 / last, duration: { min: 0.25, max: 0.7 }, ease: 'power2.inOut', delay: 0.05 }
+      snap: { snapTo: function (v) { return target !== null ? target / last : Math.round(v * last) / last; }, duration: { min: 0.25, max: 0.7 }, ease: 'power2.inOut', delay: 0.05 }
     });
-    function goTo(i) { window.scrollTo({ top: st.start + (st.end - st.start) * (i / last), behavior: 'smooth' }); }
+    /* The scroll is driven here rather than by the browser's smooth scroll, so a snap already under
+       way can be stopped first and nothing else moves the page while the cards turn. */
+    var scrollProxy = { y: 0 };
+    function goTo(i) {
+      target = i;
+      var snapping = st.getTween && st.getTween(true);
+      if (snapping) snapping.kill();
+      scrollProxy.y = window.scrollY;
+      gsap.to(scrollProxy, {
+        y: st.start + (st.end - st.start) * (i / last), duration: 0.9, ease: 'power2.inOut', overwrite: true,
+        onUpdate: function () { window.scrollTo({ top: scrollProxy.y, behavior: 'instant' }); }
+      });
+    }
     function onClick(e) {
       var s = e.target.closest('.how-step, .how-dots i');
       if (!s) return;
@@ -115,7 +132,12 @@
       if (i !== current) goTo(i);
     }
     pinEl.addEventListener('click', onClick);
-    return function () { pinEl.removeEventListener('click', onClick); };
+    var inputs = ['wheel', 'touchstart', 'keydown'];
+    inputs.forEach(function (ev) { window.addEventListener(ev, release, { passive: true }); });
+    return function () {
+      pinEl.removeEventListener('click', onClick);
+      inputs.forEach(function (ev) { window.removeEventListener(ev, release); });
+    };
   });
 
   /* small or short screens: step on its own while visible, holding each card long enough to read it
