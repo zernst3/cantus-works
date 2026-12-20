@@ -1,4 +1,4 @@
-/* Services: the inspection estimator, the remediation hours calculator, the title that follows the
+/* Services: the inspection estimator, the title that follows the
    card you point at, and a pointer spotlight on each card. With GSAP and motion allowed it also
    plays the entrance (cards rise, nodes pop, prices count up, highlight sweeps).
    The controls work without GSAP. */
@@ -54,31 +54,6 @@
     p.addEventListener('click', function () { range.value = p.dataset.lines; updateEstimate(); });
   });
   updateEstimate();
-
-  /* ---------- remediation hours: $150 an hour, ten-hour minimum, in steps of five ---------- */
-  var hours = 10, MIN = 10, MAX = 80, RATE = 150;
-  var hoursN = document.getElementById('hours-n');
-  var hoursTotal = document.getElementById('hours-total');
-  var blocksEl = sec.querySelector('.hours-blocks');
-  var hourBtns = Array.prototype.slice.call(sec.querySelectorAll('.hours-btn'));
-  for (var h = 0; h < MAX / 5; h++) blocksEl.appendChild(document.createElement('i'));
-  function updateHours() {
-    glide(hoursN, hours, function (v) { return String(Math.round(v)); });
-    glide(hoursTotal, hours * RATE, money);
-    Array.prototype.forEach.call(blocksEl.children, function (blk, k) {
-      blk.classList.toggle('on', k < hours / 5);
-      blk.classList.toggle('min', k < MIN / 5);
-    });
-    hourBtns[0].disabled = hours <= MIN;
-    hourBtns[1].disabled = hours >= MAX;
-  }
-  hourBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      hours = Math.min(MAX, Math.max(MIN, hours + Number(btn.dataset.step)));
-      updateHours();
-    });
-  });
-  updateHours();
 
   /* ---------- title follows the card you're on; spotlight follows the pointer ---------- */
   var words = Array.prototype.slice.call(sec.querySelectorAll('.svc-title span'));

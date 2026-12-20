@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cantus Works","url":"https://cantusworks.com/","logo":"https://cantusworks.com/logo-mark.svg","image":"https://cantusworks.com/og-image.png?v=2","email":"hello@cantusworks.com","description":"Code inspections for startups: every source file read against written security and architecture rules, with every call that matters researched and decided by the engineer behind the report.","founder":{"@type":"Person","name":"Zachary Ernst","jobTitle":"Founder and Principal Engineer","sameAs":["https://www.linkedin.com/in/zernst3/","https://github.com/zernst3"]},"sameAs":["https://www.linkedin.com/company/cantusworks","https://github.com/zernst3"]}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=20261220a">
+<link rel="stylesheet" href="styles.css?v=20261220b">
 <script>
   /* hide the hero until GSAP plays its intro; a safety net removes it if GSAP never loads */
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -218,20 +218,16 @@
         <div class="svc-top"><span class="svc-node" aria-hidden="true">02</span></div>
         <p class="verb">Fix</p>
         <h3>Remediation</h3>
-        <p class="price"><span class="amt" data-to="150">$150</span> <span class="per">/ hour</span></p>
-        <p class="unit">Ten-hour minimum</p>
+        <p class="price"><span class="from">From</span> <span class="amt" data-to="1500">$1,500</span></p>
+        <p class="unit">A fixed price for the fixes you choose</p>
 
-        <div class="hours">
-          <div class="hours-row">
-            <button type="button" class="hours-btn" data-step="-5" aria-label="Fewer hours">&minus;</button>
-            <p class="hours-out" aria-live="polite"><b id="hours-n">10</b> hours <span>=</span> <b id="hours-total">$1,500</b></p>
-            <button type="button" class="hours-btn" data-step="5" aria-label="More hours">+</button>
-          </div>
-          <div class="hours-blocks" aria-hidden="true"></div>
+        <div class="months fixflow" aria-hidden="true">
+          <div class="months-row"><i class="commit">Choose</i><i class="commit">Fix</i><i class="commit">Review</i><i class="commit">Re-inspect</i></div>
+          <div class="months-legend"><span>Your list from the report</span><span>Redone free if it fails</span></div>
         </div>
 
-        <p class="bold-line">I fix the problems from your report in priority order, written the way your code is already written.</p>
-        <p class="body">Pull requests you approve, and at the end a short report you can share, re-inspected at the final commit, showing which critical and high problems are fixed and which are still open. Fixed-price packages for pre-seed teams start at $1,500.</p>
+        <p class="bold-line">I fix the problems you choose from your report, in priority order, written the way your code is already written.</p>
+        <p class="body">You get one fixed price for the fixes on your list before any work starts. Each fix is a pull request you approve, and every one passes the checks and my review and is re-inspected at the final commit, where one that fails is redone at no charge. At the end you get a short report you can share, showing which critical and high problems are fixed and which are still open.</p>
         <a class="btn btn-sm" href="/quote?need=fix" data-umami-event="quote-click" data-umami-event-need="fix">Ask about Remediation</a>
       </article>
 
@@ -477,7 +473,7 @@
 <script src="band.js?v=20261213s"></script>
 <script src="hero.js?v=20261213r"></script>
 <script src="how.js?v=20261220a"></script>
-<script src="services.js?v=20261213r"></script>
+<script src="services.js?v=20261220b"></script>
 <script src="receive.js"></script>
 <script src="who.js"></script>
 <script src="faq.js"></script>
