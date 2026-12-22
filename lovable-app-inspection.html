@@ -56,8 +56,6 @@
     <p>The inspection checks that every payment webhook verifies the provider's signature before trusting the event and that each event is applied once, however many times it arrives. It also checks that the amount charged comes from your server, not from the browser. Those checks read your Supabase edge functions too.</p>
     <h2>A hidden button is not a permission.</h2>
     <p>If the only thing stopping a user is the interface, anyone can call your database or your edge function directly. The inspection checks that every decision about who can do what is made on the server or in the database, with the interface only reflecting it.</p>
-    <h2>Rules set in the Supabase dashboard can be inspected too.</h2>
-    <p>Many Lovable apps have security rules that were set in the Supabase dashboard and never written into the code. Before the inspection I ask for an export of your database's structure and rules, so the inspection reads what your live database enforced on the day you exported it, not just what the repository says.</p>
     <h2>What you get is a report I've reviewed myself.</h2>
     <p>Every problem is traced to where it applies, with the suggested fix, ordered by what to fix first. The report also tells you exactly what was read and what wasn't, and lists the good practices your code already follows. You can read the summary without a technical background, and a developer can check every finding against the rule it breaks.</p>
     <p>Priced by the size of your codebase, from $3,000. See what a report looks like in <a href="sample/cantus-works-sample.pdf" data-umami-event="sample-download-pdf" target="_blank" rel="noopener">the sample report</a>, or read <a href="/inspection-checks">everything an inspection checks</a>.</p>
