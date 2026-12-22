@@ -2,7 +2,7 @@
 
 > Code inspections for startups: every source file read against written rules, with every call that matters researched and decided by the engineer behind the report.
 
-Cantus Works is a one-person practice run by Zachary Ernst in New York. It offers security review and technical due diligence in one report he reviews himself. Every source file is read against the security and architecture rules that apply to the stack. Every problem is traced to where it applies, with the suggested fix. Zachary Ernst researches every major problem and every call the engine isn't sure of, decides on what he finds and signs the report.
+Cantus Works is a one-person practice run by Zachary Ernst in New York. It offers security review and technical due diligence in one report he reviews himself. Every source file is read against the security and architecture rules that apply to the stack. Every problem is traced to where it applies, with the suggested fix. Zachary Ernst researches every major problem and every call the engine isn't sure of, decides on what he finds and reviews the report before it goes out.
 
 Inspections cover apps written in TypeScript, JavaScript and Python, including Next.js, React apps built with Vite (what Lovable produces), Vue and Angular. The rules also cover Firebase and SQL databases, and include a full group for Supabase, covering row-level security, keys exposed to the browser and database functions that write data.
 
