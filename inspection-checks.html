@@ -55,7 +55,7 @@
       <li><b>Payments</b> · webhooks that aren't verified or can be replayed, order status out of sync with the payment provider, refunds anyone can trigger, card data stored where it shouldn't be.</li>
       <li><b>Front-end code</b> · data sent to the browser that should stay on the server, misused React hooks, lists that re-render incorrectly.</li>
       <li><b>Build and deployment</b> · secrets printed in CI, pipelines with more permission than they need, production changes without a review gate.</li>
-      <li><b>File uploads and storage</b> · private files in public locations, file names taken straight from the user.</li>
+      <li><b>File uploads and storage</b> · private files in public locations, uploads to Supabase Storage that can overwrite or land in another user's files.</li>
     </ul>
     <h2>Consistency and quality</h2>
     <p>Beyond security, I check the caliber of your code: whether it does the same thing in one consistent way, whether it follows sound architecture, whether the same logic is written more than once and whether your tests actually test anything. The report also lists the good practices your code already follows consistently, so you know what to keep.</p>
