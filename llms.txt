@@ -24,11 +24,6 @@ Access is read-only, with a mutual NDA as standard. Code is read through Anthrop
 - [The checkout bug a pattern scanner won't flag](https://cantusworks.com/checkout-price-from-the-browser): a checkout that charges whatever the browser sends, and how to fix it
 - [Get a quote](https://cantusworks.com/quote): a fixed price and a delivery date within two business days
 
-## Sample
-
-- [Sample report (PDF)](https://cantusworks.com/sample/cantus-works-sample.pdf): a real run on a demo codebase built for the purpose; its reviewer decisions are illustrative
-- [All sample files (ZIP)](https://cantusworks.com/sample/cantus-works-sample.zip): the PDF, workbook, JSON, CSV and README
-
 ## Contact
 
 - Email: hello@cantusworks.com
