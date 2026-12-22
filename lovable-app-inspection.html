@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=20261220b">
+<link rel="stylesheet" href="styles.css?v=20261222">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="0110ca8d-b614-43de-983e-fb62bd26c7d7" data-domains="cantusworks.com"></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
     <p class="eyebrow"><a href="/blog">Blog</a></p>
     <h1>Before you raise: what an inspection of a Lovable app checks</h1>
     <p class="lede">Lovable gets a real product in front of customers remarkably fast. What it can't know is the shape of your whole business: who should see which rows, which keys must never reach the browser and what happens when a payment provider sends the same event twice. Those are the places I look first when I inspect a Lovable app.</p>
-    <p>An inspection reads every source file in your repository against written rules for your stack, drawn from a library of over 400. A Lovable app is usually React and Vite on the front end with Supabase behind it, and a whole group of the rules is written for Supabase alone. Here is what that means in practice.</p>
+    <p>An inspection reads every source file in your repository against written rules for your stack. A Lovable app is usually React and Vite on the front end with Supabase behind it, and a whole group of the rules is written for Supabase alone. Here is what that means in practice.</p>
     <h2>Your database decides who can read and change each row.</h2>
     <p>Supabase protects your data with row-level security: rules in the database that decide which rows each user can read and change. When a table has it switched off, or has a policy that lets anyone through, anyone with your public key can read that table straight from the browser, whatever your interface hides.</p>
     <p>The inspection checks that every table your app exposes has row-level security switched on, that no policy waves everyone through, that no policy trusts profile data users can edit themselves, that views don't quietly skip the rules of the tables underneath them and that database functions which run with elevated rights and write data check who is calling them.</p>
