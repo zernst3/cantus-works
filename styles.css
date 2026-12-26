@@ -1327,3 +1327,11 @@ main > section.hero + section { border-top: 0; }
 
 /* The form's own display (grid) must not override the hidden attribute after a successful send. */
 .q-form[hidden], .q-thanks[hidden] { display: none; }
+
+/* About page */
+.about-top { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: center; margin: 28px 0 8px; }
+.about-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow-md); }
+.about-top p:last-child { margin-bottom: 0; }
+.who-link-light { color: var(--vivid); background: var(--accent-mist); border-color: var(--line); }
+.who-link-light:hover { color: #fff; }
+@media (max-width: 600px) { .about-top { grid-template-columns: minmax(0, 1fr); gap: 22px; } .about-photo { max-width: 200px; } }

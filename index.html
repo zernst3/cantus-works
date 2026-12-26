@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cantus Works","url":"https://cantusworks.com/","logo":"https://cantusworks.com/logo-mark.svg","image":"https://cantusworks.com/og-image.png?v=2","email":"hello@cantusworks.com","description":"Code inspections for startups: every source file read against written security and architecture rules, with every call that matters researched and decided by the engineer behind the report.","founder":{"@type":"Person","name":"Zachary Ernst","jobTitle":"Founder and Principal Engineer","sameAs":["https://www.linkedin.com/in/zernst3/","https://github.com/zernst3"]},"sameAs":["https://www.linkedin.com/company/cantusworks","https://github.com/zernst3"]}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=20261222">
+<link rel="stylesheet" href="styles.css?v=20261225">
 <script>
   /* hide the hero until GSAP plays its intro; a safety net removes it if GSAP never loads */
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -39,6 +39,7 @@
       <nav class="navlinks" aria-label="Sections">
         <a href="#services">Services</a>
         <a href="/blog">Blog</a>
+        <a href="/about">About</a>
       </nav>
       <a class="btn btn-solid btn-sm" href="/quote" data-umami-event="quote-click" data-umami-event-need="general">Get your quote</a>
     </div>
@@ -333,7 +334,8 @@
         <div class="who-body">
           <p class="who-tag">The person</p>
           <h3 class="who-name">Zachary Ernst</h3>
-          <p>I'm Zachary Ernst, and I'm also a technical lead on risk software for large financial institutions, so I only take on as many inspections as I can see through myself, from the first call to the finished report.</p>
+          <p>I'm Zachary Ernst, and I'm also a technical lead at S&amp;P Global, working on risk software for large financial institutions, so I only take on as many inspections as I can see through myself, from the first call to the finished report.</p>
+          <a class="who-link who-link-light" href="/about">More about me <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
@@ -347,7 +349,7 @@
         <div class="who-body">
           <p class="who-tag">The engine</p>
           <h3 class="who-name">Camerata</h3>
-          <p>I do the inspections, and Camerata is the engine I built to organize them. It lists every source file, has AI models read each one against written rules and keeps the record of what was read. It's source-available on <a href="https://github.com/zernst3/camerata-orchestrator" target="_blank" rel="noopener">GitHub</a>. Camerata has run on test repos and on one real codebase of about 200,000 lines across 13 repositories; that inspection is still in review.</p>
+          <p>I do the inspections, and Camerata is the engine I built to organize them. It lists every source file, has AI models read each one against written rules and keeps the record of what was read. It's source-available on <a href="https://github.com/zernst3/camerata-orchestrator" target="_blank" rel="noopener">GitHub</a>. It's been tested at scale on about 200,000 lines and should handle larger codebases too, and separate accuracy tests are ongoing.</p>
           <a class="who-link" href="/how-camerata-works">How Camerata works <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
@@ -441,6 +443,7 @@
         <li><a href="#who">Who reads your code</a></li>
         <li><a href="#questions">Questions</a></li>
         <li><a href="/blog">Blog</a></li>
+        <li><a href="/about">About</a></li>
       </ul>
     </nav>
     <div>
